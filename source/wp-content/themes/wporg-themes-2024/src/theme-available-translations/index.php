@@ -69,9 +69,9 @@ function render( $attributes, $content, $block ) {
 	$visible_languages = array_slice( $languages, 0, $initial_limit, true );
 	$hidden_languages  = array_slice( $languages, $initial_limit, null, true );
 
-	$hidden_count = count( $hidden_languages );
-	/* translators: %d: Number of additional languages. */
+	$hidden_count    = count( $hidden_languages );
 	$show_more_label = sprintf(
+		/* translators: %d: Number of additional languages. */
 		_n( 'Show %d more', 'Show %d more', $hidden_count, 'wporg-themes' ),
 		$hidden_count
 	);
