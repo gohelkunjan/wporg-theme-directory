@@ -69,15 +69,15 @@ function render( $attributes, $content, $block ) {
 	$visible_languages = array_slice( $languages, 0, $initial_limit, true );
 	$hidden_languages  = array_slice( $languages, $initial_limit, null, true );
 
+	$hidden_count = count( $hidden_languages );
 	/* translators: %d: Number of additional languages. */
-	$show_more_label = sprintf( __( 'Show %d more', 'wporg-themes' ), count( $hidden_languages ) );
+	$show_more_label = sprintf(
+		_n( 'Show %d more', 'Show %d more', $hidden_count, 'wporg-themes' ),
+		$hidden_count
+	);
 	$show_less_label = __( 'Show less', 'wporg-themes' );
 
-	$wrapper_attributes = get_block_wrapper_attributes(
-		array(
-			'data-wp-interactive' => 'wporg/themes/available-translations',
-		)
-	);
+	$wrapper_attributes = get_block_wrapper_attributes();
 
 	$language_list = sprintf(
 		'%1$s<span data-wp-bind--hidden="!context.isExpanded" hidden>, %2$s</span>.',
@@ -91,7 +91,7 @@ function render( $attributes, $content, $block ) {
 	);
 
 	return sprintf(
-		'<div %1$s %2$s>%3$s%4$s</div>',
+		'<div %1$s data-wp-interactive="wporg/themes/available-translations" %2$s>%3$s%4$s</div>',
 		$wrapper_attributes,
 		wp_interactivity_data_wp_context(
 			array(
