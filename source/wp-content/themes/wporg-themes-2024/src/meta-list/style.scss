@@ -27,5 +27,50 @@
 		span + span {
 			font-weight: 500;
 		}
+
+		.is-meta-languages {
+			position: relative;
+
+			.languages {
+				position: relative;
+			}
+
+			.button-link {
+				background: none;
+				border: 0;
+				padding: 0;
+				color: var(--wp--preset--color--blueberry-1);
+				font: inherit;
+				font-weight: 500;
+				cursor: pointer;
+				text-decoration: underline;
+			}
+
+			.popover {
+				position: absolute;
+				inset-block-start: calc(100% + 8px);
+				inset-inline-end: 0;
+				z-index: 20;
+				width: min(320px, 80vw);
+				max-height: 280px;
+				overflow-y: auto;
+				padding: var(--wp--preset--spacing--20);
+				background: var(--wp--preset--color--white);
+				border: 1px solid var(--wp--preset--color--light-grey-1);
+				border-radius: 2px;
+				box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+				.popover-close {
+					display: block;
+					margin-inline-start: auto;
+					margin-block-end: var(--wp--preset--spacing--10);
+					font-size: var(--wp--preset--font-size--small);
+				}
+
+				.popover-inner p {
+					margin: 0;
+				}
+			}
+		}
 	}
 }

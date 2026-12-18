@@ -63,6 +63,10 @@ function render( $attributes, $content, $block ) {
 			'label' => __( 'Theme homepage', 'wporg-themes' ),
 			'key'   => 'theme-link',
 		),
+		array(
+			'label' => __( 'Languages', 'wporg-themes' ),
+			'key'   => 'languages',
+		),
 	);
 	$show_label  = $attributes['showLabel'] ?? false;
 
@@ -87,6 +91,34 @@ function render( $attributes, $content, $block ) {
 					$field['key'],
 					esc_url( $value ),
 					$field['label']
+				);
+			} elseif ( 'languages' === $field['key'] && is_array( $value ) ) {
+				$language_count = count( $value );
+				$trigger_label  = sprintf(
+					/* translators: %d: Number of available languages. */
+					_n( 'See %d', 'See all %d', $language_count, 'wporg-themes' ),
+					$language_count
+				);
+
+				$list_items[] = sprintf(
+					'<li class="is-meta-%1$s">
+						<span%2$s>%3$s</span>
+						<div class="languages" data-wp-interactive="wporg/themes/meta-list" %4$s data-wp-on-document--keydown="actions.handleKeydown" data-wp-on-document--click="actions.handleOutsideClick">
+							<button type="button" class="button-link popover-trigger" data-wp-on--click="actions.toggle" data-wp-bind--aria-expanded="context.isOpen" aria-controls="popover-languages">%5$s</button>
+							<div id="popover-languages" class="popover is-top-right" data-wp-bind--hidden="!context.isOpen" hidden>
+								<button type="button" class="button-link popover-close" data-wp-on--click="actions.close" aria-label="%6$s">%7$s</button>
+								<div class="popover-inner"><p>%8$s</p></div>
+							</div>
+						</div>
+					</li>',
+					$field['key'],
+					$show_label ? '' : ' class="screen-reader-text"',
+					$field['label'],
+					wp_interactivity_data_wp_context( array( 'isOpen' => false ) ),
+					esc_html( $trigger_label ),
+					esc_attr__( 'Close this popover', 'wporg-themes' ),
+					esc_html__( 'Close', 'wporg-themes' ),
+					wp_kses_post( wp_sprintf( '%l', $value ) )
 				);
 			} else {
 				$list_items[] = sprintf(
@@ -158,6 +190,11 @@ function get_value( $key, $post_id ) {
 				return $theme->theme_url;
 			}
 			return '';
+		case 'languages':
+			if ( ! defined( 'GLOTPRESS_LOCALES_PATH' ) || ! function_exists( 'WordPressdotorg\Theme\Theme_Directory_2024\Theme_Available_Translations\get_language_links' ) ) {
+				return array();
+			}
+			return \WordPressdotorg\Theme\Theme_Directory_2024\Theme_Available_Translations\get_language_links( $theme->slug );
 	}
 
 	if ( is_wp_error( $value ) ) {
