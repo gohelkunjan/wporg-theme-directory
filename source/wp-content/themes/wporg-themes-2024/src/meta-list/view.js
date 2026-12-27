@@ -3,6 +3,21 @@
  */
 import { getContext, getElement, store } from '@wordpress/interactivity';
 
+function closePopover() {
+	const context = getContext();
+	const { ref } = getElement();
+	const languages = ref?.closest( '.languages' );
+	const popover = languages?.querySelector( '.popover' );
+	const trigger = languages?.querySelector( '.popover-trigger' );
+	const restoreFocus =
+		context.isOpen && popover?.contains( document.activeElement );
+
+	context.isOpen = false;
+	if ( restoreFocus ) {
+		trigger?.focus();
+	}
+}
+
 store( 'wporg/themes/meta-list', {
 	actions: {
 		toggle( event ) {
@@ -11,13 +26,11 @@ store( 'wporg/themes/meta-list', {
 			context.isOpen = ! context.isOpen;
 		},
 		close() {
-			const context = getContext();
-			context.isOpen = false;
+			closePopover();
 		},
 		handleKeydown( event ) {
 			if ( 'Escape' === event.key ) {
-				const context = getContext();
-				context.isOpen = false;
+				closePopover();
 			}
 		},
 		handleOutsideClick( event ) {
