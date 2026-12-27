@@ -9,8 +9,8 @@ function closePopover() {
 	const languages = ref?.closest( '.languages' );
 	const popover = languages?.querySelector( '.popover' );
 	const trigger = languages?.querySelector( '.popover-trigger' );
-	const restoreFocus =
-		context.isOpen && popover?.contains( document.activeElement );
+	const activeElement = popover?.ownerDocument.activeElement;
+	const restoreFocus = context.isOpen && popover?.contains( activeElement );
 
 	context.isOpen = false;
 	if ( restoreFocus ) {
